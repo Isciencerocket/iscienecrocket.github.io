@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap');
+
+/* ---------------- RESET ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* ---------------- BODY ---------------- */
+body {
+  background: #0b0b0b;
+  color: #eaeaea;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+/* ---------------- HERO ---------------- */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10vw;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+
+.hero span {
+  margin-top: 1rem;
+  color: #888;
+}
+
+/* ---------------- SECTIONS ---------------- */
+.section {
+  padding: 8vw 10vw;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+/* ---------------- ART GRID ---------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.grid img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+
+.grid img:hover {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+/* ---------------- MASONRY ---------------- */
+.masonry {
+  column-count: 3;
+  column-gap: 2rem;
+}
+
+.masonry img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+
+.masonry img:hover {
+  opacity: 0.9;
+}
+
+/* ---------------- ABOUT ---------------- */
+.about {
+  max-width: 700px;
+  color: #aaa;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+  padding: 4rem 10vw;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ---------------- MOBILE ---------------- */
+@media (max-width: 768px) {
+  .masonry {
+    column-count: 1;
+  }
+}
+
+/* ---------- SCROLL ANIMATION (FIXED) ---------- */
+section,
+.grid img,
+.masonry img {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+section.visible,
+.grid img.visible,
+.masonry img.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- MODAL ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal img {
+  max-width: 90vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 1;
+  transform: none;
+  animation: none;
+  border-radius: 6px;
+}
+
+
+.grid img,
+.masonry img {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.grid img:hover,
+.masonry img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.modal img {
+  animation: zoomIn 0.4s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+.section:nth-of-type(odd) {
+  transition-delay: 0.1s;
+}
+
+.section:nth-of-type(even) {
+  transition-delay: 0.25s;
+}
